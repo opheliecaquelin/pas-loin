@@ -23,28 +23,73 @@ window.GAME_DATA = (() => {
       ['un marathon officiel','distance',42.195,'km','La distance moderne a été fixée au début du XXe siècle.'],['un match de football standard','durée réglementaire',90,'minutes','Le temps additionnel s’ajoute à chaque mi-temps.'],['un match de rugby à XV','durée réglementaire',80,'minutes','Il se joue en deux périodes de 40 minutes.'],['un match de basket NBA','durée réglementaire',48,'minutes','La prolongation dure cinq minutes.'],['un match de tennis au meilleur des cinq sets','nombre maximal de sets',5,'sets','Les tournois du Grand Chelem masculin utilisent ce format.'],['un terrain de football standard en longueur','longueur maximale',120,'m','Les dimensions autorisées varient dans une plage réglementaire.'],['un panier de basket','hauteur',305,'cm','L’anneau est placé à dix pieds du sol.'],['un tour de piste olympique','distance',400,'m','La piste standard est mesurée sur le couloir intérieur.'],['une piscine olympique','longueur',50,'m','Les compétitions en grand bassin se disputent sur cette longueur.'],['un match de volley-ball','nombre de points pour gagner un set',25,'points','Le dernier set se joue généralement en 15 points.'],['un match de handball','durée réglementaire adulte',60,'minutes','Il comporte deux périodes de 30 minutes.'],['la vitesse maximale enregistrée d’une balle de badminton','vitesse',565,'km/h','Un smash record a dépassé cette vitesse en laboratoire.'],['le Tour de France 2024','distance totale',3498,'km','Le parcours comportait 21 étapes.'],['un match de baseball MLB','nombre de manches réglementaires',9,'manches','Une manche est partagée entre attaque et défense.'],['un match de football américain NFL','durée réglementaire',60,'minutes','Le jeu est divisé en quatre quarts-temps.'],['la hauteur d’un filet de tennis masculin au centre','hauteur',91.4,'cm','Aux poteaux, le filet est légèrement plus haut.'],['une piste de ski de fond olympique longue','distance',50,'km','L’épreuve masculine la plus longue est le 50 km.'],['le record du monde masculin du 100 m (temps)','temps',9.58,'secondes','Usain Bolt a établi ce record à Berlin en 2009.']
     ]}
   ];
-  const variants = [
-    x=>`À ton avis, quelle valeur pour ${x.label} ${x.deSubject} ?`,
-    x=>`Combien représente ${x.label} ${x.deSubject} ?`,
-    x=>`Fais une estimation : ${x.subject}, c’est combien pour ${x.label} ?`,
-    x=>`Sans chercher, estime ${x.label} ${x.deSubject}.`,
-    x=>`Question piège (ou pas) : combien pour ${x.label} ${x.deSubject} ?`,
-    x=>`Tu mises sur combien pour ${x.label} ${x.deSubject} ?`,
-    x=>`Ordre de grandeur : donne ${x.label} ${x.deSubject}.`,
-    x=>`Combien vaut environ ${x.label} ${x.deSubject} ?`,
-    x=>`Petit défi : combien pour ${x.label} ${x.deSubject} ?`,
-    x=>`Quelle valeur donnerais-tu pour ${x.label} ${x.deSubject} ?`
-  ];
+  const specialQuestions = {
+    'geo-14':['À quelle altitude se trouve la surface de la mer Morte ?'],
+    'geo-17':['Quelle est la longueur totale de la Grande Muraille de Chine ?'],
+    'science-3':['À quelle vitesse le son se propage-t-il dans l’air à 20 °C ?'],
+    'science-4':['Combien de temps la lumière du Soleil met-elle pour atteindre la Terre ?'],
+    'science-5':['À quelle distance moyenne la Lune se trouve-t-elle de la Terre ?'],
+    'science-7':['Combien de fois le cœur humain bat-il par minute au repos ?'],
+    'science-8':['Combien de cœurs a une pieuvre géante du Pacifique ?'],
+    'science-9':['Quelle température un éclair peut-il atteindre ?'],
+    'science-12':['À quelle vitesse la Terre se déplace-t-elle sur son orbite ?'],
+    'science-13':['À quelle vitesse un paresseux se déplace-t-il au sol ?'],
+    'science-16':['Quelle est la salinité moyenne de l’eau de mer ?'],
+    'sport-4':['Combien de sets un match de tennis au meilleur des cinq sets peut-il compter au maximum ?'],
+    'sport-5':['Quelle longueur maximale peut atteindre un terrain de football ?'],
+    'sport-9':['Combien de points faut-il marquer pour gagner un set de volley-ball ?'],
+    'sport-11':['Quelle vitesse a atteint le smash le plus rapide enregistré au badminton ?'],
+    'sport-12':['Quelle distance totale faisait le Tour de France 2024 ?'],
+    'sport-17':['En combien de secondes Usain Bolt a-t-il couru le 100 m record ?']
+  };
+  const variants=Array.from({length:10},(_,i)=>i);
+  function dePhrase(subject){
+    return /^le /i.test(subject)?'du '+subject.slice(3):/^la /i.test(subject)?'de la '+subject.slice(3):/^les /i.test(subject)?'des '+subject.slice(4):/^l[’']/i.test(subject)?'de '+subject:/^un /i.test(subject)?'d’un '+subject.slice(3):/^une /i.test(subject)?'d’une '+subject.slice(4):'de '+subject;
+  }
+  function questionStems(theme,index,subject,label){
+    const key=`${theme.id}-${index}`;
+    if(specialQuestions[key])return specialQuestions[key];
+    const complement=dePhrase(subject);
+    if(label==='année')return [`De quand date ${subject} ?`,`En quelle année a eu lieu ${subject} ?`,`Quelle année marque ${subject} ?`];
+    if(label==='siècle')return [`À quel siècle remonte ${subject} ?`,`En quel siècle a eu lieu ${subject} ?`,`Quel siècle faut-il retenir pour ${subject} ?`];
+    if(label.startsWith('durée')){
+      if(theme.id==='history')return [`Combien de temps a duré ${subject} ?`,`Quelle a été la durée de ${subject} ?`,`Sur combien de temps s’est étendue ${subject} ?`];
+      return [`Combien de temps dure ${subject} ?`,`Quelle est la durée de ${subject} ?`,`${subject[0].toUpperCase()+subject.slice(1)} dure combien de temps ?`];
+    }
+    if(label==='longévité possible')return [`Combien de temps peut vivre ${subject} ?`,`Quelle longévité peut atteindre ${subject} ?`];
+    if(label==='période approximative')return [`Pendant combien de temps les Jeux olympiques antiques ont-ils été organisés à Olympie ?`];
+    if(label.startsWith('nombre')){
+      const count=label.replace(/^nombre\s+/i,'');
+      if(/^d[’']/.test(count))return [`Combien ${count} compte ${subject} ?`,`Quel est le nombre ${count} que compte ${subject} ?`];
+      return [`Combien de ${count} compte ${subject} ?`,`Quel est le nombre de ${count} pour ${subject} ?`];
+    }
+    if(label.startsWith('altitude'))return [`À quelle altitude se trouve ${subject} ?`,`Quelle altitude atteint ${subject} ?`];
+    if(label.startsWith('hauteur'))return [`Quelle est la hauteur de ${subject} ?`,`À quelle hauteur culmine ${subject} ?`];
+    if(label.startsWith('profondeur'))return [`Quelle est la profondeur de ${subject} ?`,`Jusqu’à quelle profondeur descend ${subject} ?`];
+    if(label.startsWith('superficie'))return [`Quelle est la superficie ${complement} ?`,`Quelle surface couvre ${subject} ?`];
+    if(label.startsWith('longueur'))return [`Quelle est la longueur ${complement} ?`,`Quelle longueur fait ${subject} ?`];
+    if(label.startsWith('distance'))return [`Quelle distance représente ${subject} ?`,`Quelle est la distance ${complement} ?`];
+    if(label.startsWith('masse'))return [`Combien pèse ${subject} ?`,`Quelle masse fait ${subject} ?`];
+    if(label.startsWith('température'))return [`Quelle température peut atteindre ${subject} ?`];
+    if(label.startsWith('âge'))return [`Quel âge a ${subject} ?`,`À combien d’années estime-t-on l’âge ${complement} ?`];
+    if(label.startsWith('vitesse'))return [`À quelle vitesse se déplace ${subject} ?`,`Quelle est la vitesse ${complement} ?`];
+    return [`Quelle est ${label} ${complement} ?`];
+  }
+  function cardQuestion(theme,index,subject,label,variant){
+    const stems=questionStems(theme,index,subject,label);
+    const stem=stems[variant%stems.length];
+    const lower=stem[0].toLowerCase()+stem.slice(1);
+    const prefixes=['','À ton avis, ','Sans chercher, ','Petit défi : ','Question flash : ','Essaie d’estimer : ','Pour voir, ','Au jugé, ','Et toi, ','À toi de jouer : '];
+    const prefix=prefixes[variant];
+    return `${prefix}${[1,2,6,7,8].includes(variant)?lower:stem}`;
+  }
   const cards=[];
   for(const theme of themes){
     theme.facts.forEach((f,i)=>{
       const [subject,label,value,unit,fact]=f;
-      const article = /^nombre/i.test(label) ? 'le ' : /^(temps|siècle)/i.test(label) ? 'le ' : /^[aeiouyàâäéèêëîïôöùûü]/i.test(label) ? 'l’' : 'la ';
-      const labelArticle = article + label;
-      const deSubject = /^le /i.test(subject) ? 'du '+subject.slice(3) : /^la /i.test(subject) ? 'de la '+subject.slice(3) : /^les /i.test(subject) ? 'des '+subject.slice(4) : /^l[’']/i.test(subject) ? 'de '+subject : /^un /i.test(subject) ? 'd’un '+subject.slice(3) : /^une /i.test(subject) ? 'd’une '+subject.slice(4) : 'de '+subject;
       for(let v=0;v<variants.length;v++){
         const answer=unit==='secondes'?`${Math.floor(value/60)} min ${String(value%60).padStart(2,'0')} s`:unit==='minutes'?`${value} min`:unit==='g/L'?`${value} g/L`:unit==='battements/min'?`≈ ${value} / min`:unit==='km²'?`${value.toLocaleString('fr-FR')} km²`:unit==='km/h'?`${value.toLocaleString('fr-FR')} km/h`:unit==='m/s'?`${value} m/s`:unit==='°C'?`${value.toLocaleString('fr-FR')} °C`:unit==='millions d’années'?`${value.toLocaleString('fr-FR')} millions d’années`:unit==='secondes'?`${value} s`:unit?`${value.toLocaleString('fr-FR')} ${unit}`:String(value);
-        cards.push({id:`${theme.id}-${i}-${v}`,factId:`${theme.id}-${i}`,theme:theme.id,themeName:theme.name,emoji:theme.emoji,color:theme.color,question:variants[v]({subject,deSubject,label:labelArticle}),answer,fact,number:value});
+        cards.push({id:`${theme.id}-${i}-${v}`,factId:`${theme.id}-${i}`,theme:theme.id,themeName:theme.name,emoji:theme.emoji,color:theme.color,question:cardQuestion(theme,i,subject,label,v),answer,fact,number:value});
       }
     });
   }
