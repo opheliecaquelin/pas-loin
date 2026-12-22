@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#073b32" />
+  <meta name="description" content="Pas loin ! Le jeu de questions où ton estimation peut te faire gagner." />
+  <title>Pas loin ! — le jeu d’estimation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="Pas loin !, accueil"><span class="brand-mark">↗</span> pas loin<strong> !</strong></a><button class="icon-button" id="favorites-toggle" aria-label="Voir les favoris" title="Mes favoris">♡ <span id="favorite-count">0</span></button></header>
+    <section class="intro"><div class="eyebrow">LE JEU OÙ L’ESTIMATION FAIT LA DIFFÉRENCE</div><h1>À combien tu <em>estimes&nbsp;?</em></h1><p>Vise juste… ou pas loin !</p></section>
+    <nav class="themes" id="themes" aria-label="Choisir un thème"></nav>
+    <section class="game-area">
+      <div class="progress-line"><span id="deck-label">Toutes les questions</span><span id="progress-label"></span></div>
+      <div class="card-stage" id="card-stage" aria-live="polite"></div>
+      <div class="controls"><button class="secondary-button" id="skip-button"><span>↷</span> Passer</button><button class="save-button" id="save-button"><span id="save-icon">♡</span> <span id="save-label">Ajouter aux favoris</span></button></div>
+      <div class="swipe-tip"><span>←</span> Glisse la carte pour passer <span>→</span></div>
+    </section>
+    <footer><span>Questions pour jouer, faits pour apprendre.</span><button id="reset-history">Réinitialiser les questions vues</button></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
