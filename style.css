@@ -2,3 +2,6 @@
 
 .card.swipe-left{transform:translateX(-90px) rotate(-5deg);opacity:.2}.card.swipe-right{transform:translateX(90px) rotate(5deg);opacity:.2}.icon-button.selected{background:var(--yellow);border-color:var(--yellow);color:#16352c}
 .icon-button{font:700 14px "DM Sans",sans-serif}
+
+/* Safari/iOS needs the prefixed 3D face rules for reliable card flips. */
+.card{-webkit-transform-style:preserve-3d}.card-face{-webkit-backface-visibility:hidden}.card-back{-webkit-transform:rotateY(180deg)}.card.flipped{-webkit-transform:rotateY(180deg)}
