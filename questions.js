@@ -5,7 +5,7 @@
 window.GAME_DATA = (() => {
   const themes = [
     {id:'geo',name:'Géographie',emoji:'🌍',color:'#f6cb45',facts:[
-      ['Mont Everest','altitude',8849,'m','L’Everest se trouve dans l’Himalaya, à la frontière du Népal et de la Chine.'],['Nil','longueur',6650,'km','Son bassin traverse une grande partie de l’Afrique de l’Est et du Nord.'],['Mont Blanc','altitude',4806,'m','C’est le plus haut sommet des Alpes.'],['Sahara','superficie',9200000,'km²','Ce désert couvre une grande partie de l’Afrique du Nord.'],['Australie','superficie',7692000,'km²','C’est à la fois un pays et le plus petit continent.'],['Lac Baïkal','profondeur maximale',1642,'m','Il contient environ un cinquième de l’eau douce non gelée en surface.'],['Mariana Trench','profondeur',10984,'m','Le Challenger Deep est son point le plus profond connu.'],['Amazonie','superficie du bassin',7000000,'km²','Son fleuve principal traverse le nord de l’Amérique du Sud.'],['Tour Eiffel','hauteur actuelle',330,'m','Son antenne lui donne sa hauteur actuelle.'],['Canal de Suez','longueur',193,'km','Il relie la Méditerranée à la mer Rouge.'],['Japon','nombre d’îles',14125,'îles','Le décompte officiel récent inclut les petites îles inhabitées.'],['Pérou','nombre de sites UNESCO',13,'sites','Le pays compte notamment le sanctuaire historique de Machu Picchu.'],['Mont Kilimandjaro','altitude',5895,'m','Ce volcan de Tanzanie est le plus haut sommet d’Afrique.'],['Fleuve Amazone','longueur approximative',6400,'km','Selon la méthode de mesure, son classement face au Nil peut varier.'],['Mer Morte','altitude de la surface',-430,'m','Ses rives sont parmi les terres émergées les plus basses.'],['Madagascar','superficie',587000,'km²','Cette grande île abrite de nombreuses espèces endémiques.'],['Lac Titicaca','altitude',3812,'m','C’est un grand lac navigable des Andes.'],['Grande Muraille de Chine','longueur totale des sections',21196,'km','Le total inclut plusieurs segments construits à différentes époques.']
+      ['l’Everest','altitude',8849,'m','L’Everest se trouve dans l’Himalaya, à la frontière du Népal et de la Chine.'],['le Nil','longueur',6650,'km','Son bassin traverse une grande partie de l’Afrique de l’Est et du Nord.'],['le mont Blanc','altitude',4806,'m','C’est le plus haut sommet des Alpes.'],['le Sahara','superficie',9200000,'km²','Ce désert couvre une grande partie de l’Afrique du Nord.'],['l’Australie','superficie',7692000,'km²','C’est à la fois un pays et le plus petit continent.'],['le lac Baïkal','profondeur maximale',1642,'m','Il contient environ un cinquième de l’eau douce non gelée en surface.'],['la fosse des Mariannes','profondeur',10984,'m','Le Challenger Deep est son point le plus profond connu.'],['l’Amazonie','superficie du bassin',7000000,'km²','Son fleuve principal traverse le nord de l’Amérique du Sud.'],['la tour Eiffel','hauteur actuelle',330,'m','Son antenne lui donne sa hauteur actuelle.'],['le canal de Suez','longueur',193,'km','Il relie la Méditerranée à la mer Rouge.'],['le Japon','nombre d’îles',14125,'îles','Le décompte officiel récent inclut les petites îles inhabitées.'],['le Pérou','nombre de sites UNESCO',13,'sites','Le pays compte notamment le sanctuaire historique de Machu Picchu.'],['le Kilimandjaro','altitude',5895,'m','Ce volcan de Tanzanie est le plus haut sommet d’Afrique.'],['l’Amazone','longueur approximative',6400,'km','Selon la méthode de mesure, son classement face au Nil peut varier.'],['la mer Morte','altitude de la surface',-430,'m','Ses rives sont parmi les terres émergées les plus basses.'],['Madagascar','superficie',587000,'km²','Cette grande île abrite de nombreuses espèces endémiques.'],['le lac Titicaca','altitude',3812,'m','C’est un grand lac navigable des Andes.'],['la Grande Muraille de Chine','longueur totale des sections',21196,'km','Le total inclut plusieurs segments construits à différentes époques.']
     ]},
     {id:'music',name:'Musique',emoji:'🎵',color:'#f69a7f',facts:[
       ['« Bohemian Rhapsody » de Queen','durée',355,'secondes','Le morceau est sorti en 1975 sur l’album A Night at the Opera.'],['« Hey Jude » des Beatles','durée',431,'secondes','La longue coda chantée en chœur est devenue emblématique.'],['« Like a Rolling Stone » de Bob Dylan','durée',369,'secondes','Le titre figure sur l’album Highway 61 Revisited, paru en 1965.'],['« Stairway to Heaven » de Led Zeppelin','durée',482,'secondes','Le titre s’étire sur plus de huit minutes.'],['« Billie Jean » de Michael Jackson','durée',294,'secondes','La chanson est parue sur Thriller en 1982.'],['« Imagine » de John Lennon','durée',183,'secondes','Le morceau-titre de l’album Imagine est sorti en 1971.'],['« Smells Like Teen Spirit » de Nirvana','durée',301,'secondes','Le single a contribué au succès de Nevermind en 1991.'],['« Hotel California » des Eagles','durée',391,'secondes','La version studio est parue en 1976.'],['« Get Lucky » de Daft Punk','durée',369,'secondes','Le titre avec Pharrell Williams est paru en 2013.'],['« Bad Romance » de Lady Gaga','durée',294,'secondes','Le single est sorti en 2009.'],['« Rolling in the Deep » d’Adele','durée',228,'secondes','La chanson a ouvert l’album 21, paru en 2011.'],['« Take Five » du Dave Brubeck Quartet','durée',324,'secondes','Ce standard de jazz est en mesure à cinq temps.'],['« Levitating » de Dua Lipa','durée',203,'secondes','Le morceau figure sur l’album Future Nostalgia.'],['« Wonderwall » d’Oasis','durée',258,'secondes','Le single est paru en 1995 sur (What’s the Story) Morning Glory?'],['« Purple Rain » de Prince','durée',520,'secondes','La chanson-titre clôt l’album de 1984.'],['« Yesterday » des Beatles','durée',125,'secondes','Paul McCartney l’a enregistrée avec un quatuor à cordes.'],['« Hips Don’t Lie » de Shakira','durée',218,'secondes','Le single est paru en 2006.'],['« Respect » d’Aretha Franklin','durée',147,'secondes','Sa reprise de 1967 est devenue un hymne.']
@@ -24,26 +24,27 @@ window.GAME_DATA = (() => {
     ]}
   ];
   const variants = [
-    x=>`À ton avis, quelle valeur pour ${x.label} de ${x.subject} ?`,
-    x=>`Combien représente ${x.label} de ${x.subject} ?`,
+    x=>`À ton avis, quelle valeur pour ${x.label} ${x.deSubject} ?`,
+    x=>`Combien représente ${x.label} ${x.deSubject} ?`,
     x=>`Fais une estimation : ${x.subject}, c’est combien pour ${x.label} ?`,
-    x=>`Sans chercher, estime ${x.label} de ${x.subject}.`,
-    x=>`Question piège (ou pas) : combien pour ${x.label} de ${x.subject} ?`,
-    x=>`Tu mises sur combien pour ${x.label} de ${x.subject} ?`,
-    x=>`Ordre de grandeur : donne ${x.label} de ${x.subject}.`,
-    x=>`Combien vaut environ ${x.label} de ${x.subject} ?`,
-    x=>`Petit défi : combien pour ${x.label} de ${x.subject} ?`,
-    x=>`Quelle valeur donnerais-tu pour ${x.label} de ${x.subject} ?`
+    x=>`Sans chercher, estime ${x.label} ${x.deSubject}.`,
+    x=>`Question piège (ou pas) : combien pour ${x.label} ${x.deSubject} ?`,
+    x=>`Tu mises sur combien pour ${x.label} ${x.deSubject} ?`,
+    x=>`Ordre de grandeur : donne ${x.label} ${x.deSubject}.`,
+    x=>`Combien vaut environ ${x.label} ${x.deSubject} ?`,
+    x=>`Petit défi : combien pour ${x.label} ${x.deSubject} ?`,
+    x=>`Quelle valeur donnerais-tu pour ${x.label} ${x.deSubject} ?`
   ];
   const cards=[];
   for(const theme of themes){
     theme.facts.forEach((f,i)=>{
       const [subject,label,value,unit,fact]=f;
-      const article = /^(âge|âge estimé)/i.test(label) ? 'l’' : /^nombre/i.test(label) ? 'le ' : /^(temps|siècle)/i.test(label) ? 'le ' : 'la ';
+      const article = /^nombre/i.test(label) ? 'le ' : /^(temps|siècle)/i.test(label) ? 'le ' : /^[aeiouyàâäéèêëîïôöùûü]/i.test(label) ? 'l’' : 'la ';
       const labelArticle = article + label;
+      const deSubject = /^le /i.test(subject) ? 'du '+subject.slice(3) : /^la /i.test(subject) ? 'de la '+subject.slice(3) : /^les /i.test(subject) ? 'des '+subject.slice(4) : /^l[’']/i.test(subject) ? 'de '+subject : /^un /i.test(subject) ? 'd’un '+subject.slice(3) : /^une /i.test(subject) ? 'd’une '+subject.slice(4) : 'de '+subject;
       for(let v=0;v<variants.length;v++){
         const answer=unit==='secondes'?`${Math.floor(value/60)} min ${String(value%60).padStart(2,'0')} s`:unit==='minutes'?`${value} min`:unit==='g/L'?`${value} g/L`:unit==='battements/min'?`≈ ${value} / min`:unit==='km²'?`${value.toLocaleString('fr-FR')} km²`:unit==='km/h'?`${value.toLocaleString('fr-FR')} km/h`:unit==='m/s'?`${value} m/s`:unit==='°C'?`${value.toLocaleString('fr-FR')} °C`:unit==='millions d’années'?`${value.toLocaleString('fr-FR')} millions d’années`:unit==='secondes'?`${value} s`:unit?`${value.toLocaleString('fr-FR')} ${unit}`:String(value);
-        cards.push({id:`${theme.id}-${i}-${v}`,factId:`${theme.id}-${i}`,theme:theme.id,themeName:theme.name,emoji:theme.emoji,color:theme.color,question:variants[v]({subject,label:labelArticle}),answer,fact,number:value});
+        cards.push({id:`${theme.id}-${i}-${v}`,factId:`${theme.id}-${i}`,theme:theme.id,themeName:theme.name,emoji:theme.emoji,color:theme.color,question:variants[v]({subject,deSubject,label:labelArticle}),answer,fact,number:value});
       }
     });
   }
