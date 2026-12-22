@@ -5,3 +5,6 @@
 
 /* Safari/iOS needs the prefixed 3D face rules for reliable card flips. */
 .card{-webkit-transform-style:preserve-3d}.card-face{-webkit-backface-visibility:hidden}.card-back{-webkit-transform:rotateY(180deg)}.card.flipped{-webkit-transform:rotateY(180deg)}
+
+/* Crossfade the two faces instead of relying on fragile mobile 3D backface rendering. */
+.card{-webkit-transform:none;transform:none;-webkit-transform-style:flat;transform-style:flat;transition:box-shadow .3s ease}.card.flipped{-webkit-transform:none;transform:none;box-shadow:0 24px 60px #001c1777}.card-face{-webkit-backface-visibility:visible;backface-visibility:visible;transition:opacity .24s ease,transform .28s ease,visibility .24s}.card-front{opacity:1;visibility:visible}.card-back{-webkit-transform:scale(.97);transform:scale(.97);opacity:0;visibility:hidden}.card.flipped .card-front{opacity:0;visibility:hidden;-webkit-transform:scale(.97);transform:scale(.97)}.card.flipped .card-back{opacity:1;visibility:visible;-webkit-transform:scale(1);transform:scale(1)}
