@@ -54,7 +54,7 @@ window.GAME_DATA = (() => {
     if(label==='siècle')return [`À quel siècle remonte ${subject} ?`,`En quel siècle a eu lieu ${subject} ?`,`Quel siècle faut-il retenir pour ${subject} ?`];
     if(label.startsWith('durée')){
       if(theme.id==='history')return [`Combien de temps a duré ${subject} ?`,`Quelle a été la durée de ${subject} ?`,`Sur combien de temps s’est étendue ${subject} ?`];
-      return [`Combien de temps dure ${subject} ?`,`Quelle est la durée de ${subject} ?`,`${subject[0].toUpperCase()+subject.slice(1)} dure combien de temps ?`];
+      return [`Combien de temps dure ${subject} ?`,`Quelle est la durée ${complement} ?`,`${subject[0].toUpperCase()+subject.slice(1)} dure combien de temps ?`];
     }
     if(label==='longévité possible')return [`Combien de temps peut vivre ${subject} ?`,`Quelle longévité peut atteindre ${subject} ?`];
     if(label==='période approximative')return [`Pendant combien de temps les Jeux olympiques antiques ont-ils été organisés à Olympie ?`];
