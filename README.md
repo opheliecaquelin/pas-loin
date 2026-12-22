@@ -8,8 +8,8 @@ Ouvrir `index.html` dans un navigateur. Pour le mettre en ligne, publier les fic
 
 ## Contenu et commandes
 
-- Six thèmes : géographie, musique, sciences et nature, cinéma et séries, histoire, sport.
-- 1 080 cartes générées depuis 108 faits chiffrés, avec dix formulations par fait.
+- Sept thèmes : géographie, musique, sciences et nature, cinéma et séries, histoire, sport et Fun facts.
+- 1 580 cartes générées depuis 158 faits chiffrés, avec dix formulations par fait. Fun facts en rassemble 500, sur 50 faits variés.
 - Toucher ou cliquer la carte pour révéler la réponse et son complément explicatif.
 - Faire glisser la carte horizontalement ou utiliser « Passer » pour continuer.
 - Les favoris et les 120 derniers faits tirés sont conservés dans le navigateur (localStorage).
